@@ -115,6 +115,17 @@ target_link_libraries(ParachutePlugin PRIVATE
   gz-sim${GZ_SIM_VER}::gz-sim${GZ_SIM_VER}
 )
 
+add_library(HelicopterDynamicsPlugin
+  SHARED
+  src/HelicopterDynamicsPlugin.cc
+)
+target_include_directories(HelicopterDynamicsPlugin PRIVATE
+  include
+)
+target_link_libraries(HelicopterDynamicsPlugin PRIVATE
+  gz-sim${GZ_SIM_VER}::gz-sim${GZ_SIM_VER}
+)
+
 add_library(CameraZoomPlugin
   SHARED
   src/CameraZoomPlugin.cc
@@ -150,6 +161,7 @@ install(
   TARGETS
   ArduPilotPlugin
   ParachutePlugin
+  HelicopterDynamicsPlugin
   CameraZoomPlugin
   GstCameraPlugin
   DESTINATION lib/${PROJECT_NAME}

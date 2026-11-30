@@ -273,6 +273,42 @@ Example usage:
 
 `rc 8 1500` - Gimbal yaw neutral
 
+### 5. UTH200 tandem helicopter
+
+A 600 kg tandem helicopter for ArduPilot Heli (`FRAME_CLASS 11`). The
+rotor forces come from the `HelicopterDynamicsPlugin`, which is driven by
+the swash plate servos (SERVO1-3 front, SERVO4-6 rear, H3-120) and the
+rotor speed (SERVO8).
+
+#### Run Gazebo
+
+```bash
+gz sim -v4 -r uth200_runway.sdf
+```
+
+#### Run ArduPilot SITL
+
+The `gazebo-uth200` frame already selects the JSON backend, so `--model`
+is not needed (passing `--model JSON` would skip the frame's default
+parameters).
+
+```bash
+sim_vehicle.py -v ArduCopter -f gazebo-uth200 --map --console
+```
+
+#### Arm, spool up and takeoff
+
+The motor interlock (RC8) must be low to arm, then high to spool up the
+rotors. Wait for `Runup Complete` (about 10 s) before taking off.
+
+```bash
+STABILIZE> mode guided
+GUIDED> rc 8 1000
+GUIDED> arm throttle
+GUIDED> rc 8 2000
+GUIDED> takeoff 10
+```
+
 ## Models
 
 In addition to the Iris and Zephyr models included here, a selection

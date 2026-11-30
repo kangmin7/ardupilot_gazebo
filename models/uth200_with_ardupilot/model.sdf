@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="uth200_with_ardupilot">
+    <pose>0 0 0.6 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <!-- UTH200 tandem helicopter, geometry, inertia and rotor parameters as
+         the PX4 uth200 model: 600 kg, front hub 1.6 m ahead and 0.83 m above
+         the centre of mass, rear hub 1.6 m behind and 0.93 m above. The link
+         origin is the centre of mass, 0.6 m above the ground. -->
+    <link name="base_link">
+      <inertial>
+        <mass>600</mass>
+        <inertia>
+          <ixx>50</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>750</iyy>
+          <iyz>0</iyz>
+          <izz>740</izz>
+        </inertia>
+      </inertial>
+      <visual name="body_visual">
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/body.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="fuselage_collision">
+        <pose>0 0 -0.08 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.8 0.62 0.76</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="left_skid_collision">
+        <pose>0 0.6 -0.575 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.6 0.05 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="right_skid_collision">
+        <pose>0 -0.6 -0.575 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.6 0.05 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="imu_sensor" type="imu">
+        <gz_frame_id>base_link</gz_frame_id>
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>1000.0</update_rate>
+      </sensor>
+    </link>
+
+    <link name="front_rotor">
+      <pose>1.6 0 0.83 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+      <collision name="front_rotor_disc_collision">
+        <geometry>
+          <cylinder>
+            <radius>2.40</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="front_rotor_hub">
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/hub.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="front_rotor_blade_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_front.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="front_rotor_blade_1">
+        <pose>0 0 0 0 0 2.0944</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_front.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="front_rotor_blade_2">
+        <pose>0 0 0 0 0 -2.0944</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_front.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="front_rotor_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>front_rotor</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <link name="rear_rotor">
+      <pose>-1.6 0 0.93 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+      <collision name="rear_rotor_disc_collision">
+        <geometry>
+          <cylinder>
+            <radius>2.40</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="rear_rotor_hub">
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/hub.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="rear_rotor_blade_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_rear.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="rear_rotor_blade_1">
+        <pose>0 0 0 0 0 2.0944</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_rear.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="rear_rotor_blade_2">
+        <pose>0 0 0 0 0 -2.0944</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uth200_with_ardupilot/meshes/blade_rear.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rear_rotor_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rear_rotor</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <plugin filename="HelicopterDynamicsPlugin" name="HelicopterDynamicsPlugin">
+      <link_name>base_link</link_name>
+      <!-- seen from above the front rotor turns clockwise, the rear rotor
+           counter-clockwise. Front first: swash plate 1 (SERVO1-3). -->
+      <rotor>
+        <joint>front_rotor_joint</joint>
+        <hub_position>1.6 0 0.83</hub_position>
+        <clockwise>true</clockwise>
+      </rotor>
+      <rotor>
+        <joint>rear_rotor_joint</joint>
+        <hub_position>-1.6 0 0.93</hub_position>
+        <clockwise>false</clockwise>
+      </rotor>
+      <!-- 700 rpm -->
+      <rotor_speed_max>73.3</rotor_speed_max>
+      <servo_angle_max>0.7854</servo_angle_max>
+      <!-- H3-120 swash plates as H_SW_TYPE 3 / H_SW2_TYPE 3: servo 1 front
+           left, servo 2 front right, servo 3 rear -->
+      <servo_angles>-60 60 180</servo_angles>
+      <actuator_time_constant>0.05</actuator_time_constant>
+      <!-- per rotor at full collective, hovers at 0.2 collective -->
+      <thrust_max>14715</thrust_max>
+      <torque_max>1640</torque_max>
+      <hub_stiffness>8000</hub_stiffness>
+      <flap_time_constant>0.068</flap_time_constant>
+      <cyclic_max>0.3</cyclic_max>
+      <drag>0.01 0.06 2.25</drag>
+      <angular_damping>420</angular_damping>
+    </plugin>
+
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <no_time_sync>1</no_time_sync>
+      <have_32_channels>0</have_32_channels>
+
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+
+      <imuName>base_link::imu_sensor</imuName>
+
+      <!-- Swash plate servos, relayed to HelicopterDynamicsPlugin.
+           SERVOn 1000..2000 => raw [0, 1]
+           offset -0.5      => [-0.5, 0.5]
+           multiplier 1.5708 => [-0.7854, 0.7854] rad (servo_angle_max)
+           SERVO1-3: front swash plate, SERVO4-6: rear swash plate -->
+      <control channel="0">
+        <jointName>front_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_0</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+      <control channel="1">
+        <jointName>front_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_1</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+      <control channel="2">
+        <jointName>front_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_2</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+      <control channel="3">
+        <jointName>rear_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_3</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+      <control channel="4">
+        <jointName>rear_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_4</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+      <control channel="5">
+        <jointName>rear_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/servo_5</cmd_topic>
+        <multiplier>1.5708</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+
+      <!-- Rotor speed from the RSC (SERVO8, H_RSC_MODE 2).
+           SERVO8 1000..2000 => raw [0, 1]
+           multiplier 104.7 rad/s => 73.3 rad/s (700 rpm) at H_RSC_SETPOINT 70 -->
+      <control channel="7">
+        <jointName>front_rotor_joint</jointName>
+        <type>COMMAND</type>
+        <cmd_topic>/model/uth200_with_ardupilot/rotor_speed</cmd_topic>
+        <multiplier>104.7</multiplier>
+        <offset>0</offset>
+        <servo_min>1000</servo_min>
+        <servo_max>2000</servo_max>
+      </control>
+    </plugin>
+  </model>
+</sdf>

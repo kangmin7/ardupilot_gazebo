@@ -286,6 +286,13 @@ rotor speed (SERVO8).
 gz sim -v4 -r uth200_runway.sdf
 ```
 
+The world opens with only the 3D view. To also hide the menu buttons, use
+the bundled GUI config:
+
+```bash
+gz sim -v4 -r --gui-config config/uth200_gui.config uth200_runway.sdf
+```
+
 #### Run ArduPilot SITL
 
 The `gazebo-uth200` frame already selects the JSON backend, so `--model`
